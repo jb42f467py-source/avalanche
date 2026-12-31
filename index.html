@@ -632,7 +632,7 @@ function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000||0;let dt
   const rt=P.y/255;let h='';if(0)for(const q of HINTS)if(rt>q[0]&&rt<q[1])h=q[2];if(h)$('hint').textContent=h;$('hint').style.opacity=h?1:0;
   if(toastT>0&&(toastT-=dt)<=0)$('toast').style.opacity=0}
  camera(dt);draw()}
-loadPhotos().then(()=>{try{init3()}catch(e){$('load').textContent='Ce navigateur ne sait pas afficher la 3D du jeu. Essaie avec Chrome ou Safari à jour.';console.error(e);return}$('load').remove();menu();requestAnimationFrame(frame)});
+loadPhotos().then(()=>{try{init3()}catch(e){$('load').textContent='Ce navigateur ne sait pas afficher la 3D du jeu. Essaie avec Chrome ou Safari à jour.';console.error(e);if(location.hash==='#classement'){$('load').remove();board()}return}$('load').remove();menu();if(location.hash==='#classement')board();requestAnimationFrame(frame)});
 
 
 })();
