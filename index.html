@@ -70,7 +70,14 @@ h2{font-size:26px;font-style:italic;font-weight:800}
 .w{color:#fff;background-size:cover;background-position:center}.w p{color:#e8f0f6}.w.no{filter:saturate(.35)}.w .run{display:block;width:100%;background:#ff5a2b;color:#241006;font-size:20px;min-height:48px;margin-bottom:8px}.lk{font-size:17px}
 .ms .pg{background:#d5e1e8;height:8px;border-radius:4px;padding:0;overflow:hidden}.pg i{background:#ff5a2b;border-radius:4px}
 #trs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}#trs button{border:3px solid #d5e1e8;border-radius:8px;font-size:14px;font-weight:700;min-height:46px}#trs .on{border-color:#ff5a2b}#trs button:disabled{color:#5d7283}
-@media(min-width:700px){#hud{max-width:none}}#ctl{position:absolute;inset:0;pointer-events:none;z-index:2;touch-action:none}#ctl[hidden]{display:none}
+@media(min-width:700px){#hud{max-width:none}}#board{background:#12283b;color:#fff;pointer-events:auto;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;max-width:none!important;z-index:4}#board>*{width:min(560px,100%);margin-left:auto;margin-right:auto;flex:none}#board [hidden],#board>[hidden]{display:none!important}
+#board .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#board .top button{background:#fff;color:#12283b;font-size:18px;font-weight:700;padding:11px 18px;border-radius:6px}
+#board .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tabs button{min-height:46px;border-radius:6px;font-size:18px;font-weight:700;background:#24435a}.tabs .on{background:#fff;color:#12283b}
+#rkMsg{color:#ffc9a8;font-size:17px;font-weight:600}#rkMsg:not(:empty){margin-bottom:10px}#rkForm{background:#fff;color:#12283b;border-radius:8px;padding:14px;margin-bottom:12px}#rkForm label{display:block;font-size:18px;font-weight:700;line-height:1.25;margin-bottom:10px}#rkForm div{display:flex;gap:8px}#rkIn{flex:1;min-width:0;font:inherit;font-size:20px;font-weight:600;padding:10px 12px;border:3px solid #b9c8d2;border-radius:6px;color:#12283b;background:#fff;-webkit-user-select:text;user-select:text}#rkIn:focus{outline:none;border-color:#ff5a2b}#rkGo{background:#ff5a2b;color:#241006;font-size:19px;font-weight:800;padding:0 18px;border-radius:6px}#rkGo:disabled{opacity:.5}#rkForm small{display:block;font-size:15px;margin-top:8px;color:#4a6172}
+.rk{display:grid;grid-template-columns:42px minmax(0,1fr) auto 84px;gap:8px;align-items:center;padding:11px 12px;border-radius:6px;font-size:18px;background:#1b3850;margin-bottom:5px}.rk .n{font-style:italic;font-variant-numeric:tabular-nums}.rk .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .ps{font-size:14px;color:#b5c9d8;white-space:nowrap}.rk .m{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rk.p1{background:#f0b429;color:#2b1c00}.rk.p2{background:#cfdae2;color:#12283b}.rk.p3{background:#cf8a52;color:#241006}.rk.p1 .ps,.rk.p2 .ps,.rk.p3 .ps{color:inherit}.rk.p1 .n,.rk.p1 .nm,.rk.p1 .m{font-size:21px}.rk.me{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #ff5a2b}.rk.far{margin-top:14px}.em{font-size:18px;font-weight:600;padding:18px 0}
+#rkMine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:16px}#rkMine span{flex:1 1 100%}#rkMine button{background:#24435a;min-height:44px;padding:0 14px;border-radius:6px;font-size:16px;font-weight:700}
+#oRank{width:100%;margin-top:10px;min-height:46px;border-radius:6px;background:#dfe9ef;color:#12283b;font-size:17px;font-weight:700}#oRank[hidden]{display:none}
+#ctl{position:absolute;inset:0;pointer-events:none;z-index:2;touch-action:none}#ctl[hidden]{display:none}
 #zone{position:absolute;left:0;bottom:0;width:56%;height:52%;pointer-events:auto;touch-action:none}
 #base{position:absolute;left:calc(20px + env(safe-area-inset-left));top:calc(100% - 156px - env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(12,30,50,.30);border:3px solid rgba(255,255,255,.75)}#base.on{background:rgba(12,30,50,.42)}
 #base i{position:absolute;left:50%;top:50%;width:0;height:0;margin:-6px;border:6px solid transparent;border-bottom-color:rgba(255,255,255,.85)}#base i:nth-child(1){transform:translateY(-49px)}#base i:nth-child(2){transform:rotate(90deg) translateY(-49px)}#base i:nth-child(3){transform:rotate(180deg) translateY(-49px)}#base i:nth-child(4){transform:rotate(270deg) translateY(-49px)}
@@ -105,18 +112,20 @@ h2{font-size:26px;font-style:italic;font-weight:800}
  <p class="s" id="mSub"></p>
  <div class="sp"></div>
  <button class="go" id="bPlay">Descendre</button>
+ <div class="row"><button id="bRank">Classement</button></div>
  <div class="row"><button id="bMap">Pistes</button><button id="bDay">Défi du jour</button></div>
  <div class="row"><button id="bSuit">Tenues</button><button id="bSnd">Son : oui</button></div>
  <div class="row"><button id="bHow">Comment jouer</button><button id="bCtl">Joystick</button></div>
 </div>
 <div class="ui" id="over" hidden>
  <div class="sp"></div>
- <div class="panel"><div class="why" id="why"></div><div id="oSt"></div><div class="big" id="oPts"></div><div class="rec" id="oRec"></div><ul class="ms" id="oMs"></ul></div>
+ <div class="panel"><div class="why" id="why"></div><div id="oSt"></div><div class="big" id="oPts"></div><div class="rec" id="oRec"></div><ul class="ms" id="oMs"></ul><button id="oRank" hidden></button></div>
  <div style="height:10px"></div>
  <button class="go" id="bAgain">Encore une</button>
  <div class="row"><button id="bHome">Menu</button><button id="bSuit2">Tenues</button><button id="bShare">Défier un pote</button></div>
 </div>
 <div class="ui" id="map" hidden></div>
+<div class="ui" id="board" hidden><div class="top"><h2>Classement</h2><button id="rkBack">Retour</button></div><div class="tabs"><button id="rkA">Toujours</button><button id="rkD">Aujourd’hui</button></div><div id="rkMsg" role="status"></div><form id="rkForm"><label for="rkIn" id="rkTxt"></label><div><input id="rkIn" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Ton surnom"><button id="rkGo">Entrer</button></div><small>Tout le monde le voit : mets un surnom, pas ton nom de famille.</small></form><div id="rkList"></div><div id="rkMine"><span>Tu joues sous le nom <b id="rkName2"></b></span><button id="rkRen">Changer</button><button id="rkDel">Me retirer</button></div></div>
 <div class="ui" id="suits" hidden><div class="panel"><h2>Tenues</h2><div id="sInfo" style="font-size:17px;font-weight:600;margin-top:4px"></div><div id="grid"></div><b style="font-size:17px">Poudreuse</b><div id="trs"></div><button class="go" id="bClose" style="width:100%">C'est bon</button></div></div>
 <div class="ui" id="pause" hidden>Pause<br>Touche pour reprendre</div>
 <script>
@@ -262,8 +271,9 @@ function card(ok,got,b){$('oSt').hidden=false;$('oSt').innerHTML=stars(got);$('o
  $('bAgain').textContent=ok?(li<LN-1?'Défi suivant':'Voir les pistes'):'Réessayer';$('bHome').textContent='Pistes'}
 const stars=v=>[1,2,4].map(b=>v&b?'<b>★</b>':'★').join('');
 function end(){mode='dead';pops=[];overT=0;shake=1.6;held=false;buzz([80,40,160]);tone(90,1.1,.5,'sine',30);hiss(1.2,.35,300);
- sv.n++;if(lv){save();card(false,0,allStars());return}
+ $('oRank').hidden=true;sv.n++;if(lv){save();card(false,0,allStars());return}
  $('oSt').hidden=true;$('oPts').hidden=false;$('bAgain').textContent='Encore une';$('bHome').textContent='Menu';
+ rkEnd(Math.floor(run.m),fw);
  const m=Math.floor(run.m),old=daily?sv.dayBest:sv.bestM,was=sv.bestM;if(daily)sv.dayBest=Math.max(old,m);sv.bestM=Math.max(sv.bestM,m);sv.best=Math.max(sv.best,Math.floor(run.pts));save();
  const lad=LADDER(),got=lad.filter(q=>q[0]>was&&q[0]<=sv.bestM),nx=lad.find(q=>q[0]>sv.bestM);let html=got.map(q=>'<li class="ok"><span>'+q[1]+'</span><b>Débloqué</b></li>').join('');
  if(nx)html+='<li><span>Prochain : '+nx[1]+'</span><b>'+fmt(nx[0])+' m</b></li><li class="pg"><i style="width:'+Math.max(4,sv.bestM/nx[0]*100)+'%"></i></li>';else html+='<li class="ok"><span>Tu as tout débloqué</span><b>★</b></li>';
@@ -510,9 +520,9 @@ function cineView(){const wide=W/H,fv=Math.tan(wide<1?.60:.42);if(cineT>0){const
 function frontNow(){if(cineT>0){const t=CINE-cineT;return[P.y-lerp(820,430,Math.pow(clamp((t-.45)/2.65,0,1),.85)),ease((t-.4)/1.3)]}if(mode==='dead')return[P.y-190+overT*175,1];return[P.y-P.gap,1]}
 /* ---------- interface ---------- */
 let toastT=0,recM=0,cineB=0;const toast=s=>{$('toast').textContent=s;$('toast').style.opacity=1;toastT=1.9};
-const show=(...ids)=>{for(const i of['hud','menu','over','suits','pause','map'])$(i).hidden=!ids.includes(i)};
+const show=(...ids)=>{for(const i of['hud','menu','over','suits','pause','map','board'])$(i).hidden=!ids.includes(i)};
 const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-function start(dd,n){if(sv.tu!==TU)return tuto([dd,n]);audio();daily=!!dd;li=n===undefined?-1:n;lv=li<0?null:lvOf(li);fw=lv?Math.floor(li/5):daily?dayKey()%5:sv.pi;$('prog').hidden=!lv;if(daily&&sv.day!=dayKey()){sv.day=dayKey();sv.dayBest=0}recM=sv.bestM;reset(lv?9100+li*37:daily?dayKey():(Math.random()*1e9)|0);mode='play';cineT=CINE;cineB=0;rotT=0;noRear=0;held=false;toastT=0;$('toast').style.opacity=0;show('hud');if(daily)toast('Même piste pour tous : '+WD[fw][0]);else if(!lv)toast(WD[fw][0]+(sv.bestM?', record '+fmt(sv.bestM)+' m':''));if(lv){toast(goalTxt(lv));toastT=2.8}}
+function start(dd,n){if(sv.tu!==TU)return tuto([dd,n]);audio();daily=!!dd;li=n===undefined?-1:n;lv=li<0?null:lvOf(li);fw=lv?Math.floor(li/5):daily?dayKey()%5:sv.pi;$('prog').hidden=!lv;if(daily&&sv.day!=dayKey()){sv.day=dayKey();sv.dayBest=0}recM=sv.bestM;reset(lv?9100+li*37:daily?dayKey():(Math.random()*1e9)|0);mode='play';rkStart();cineT=CINE;cineB=0;rotT=0;noRear=0;held=false;toastT=0;$('toast').style.opacity=0;show('hud');if(daily)toast('Même piste pour tous : '+WD[fw][0]);else if(!lv)toast(WD[fw][0]+(sv.bestM?', record '+fmt(sv.bestM)+' m':''));if(lv){toast(goalTxt(lv));toastT=2.8}}
 function menu(){if(tu)tuEnd();mode='menu';cineT=0;daily=false;lv=null;li=-1;fw=sv.pi;reset(7);cam.z=null;const nx=LADDER().find(q=>q[0]>sv.bestM);$('mSub').textContent=sv.bestM?'Record : '+fmt(sv.bestM)+' m.'+(nx?' Prochain cadeau à '+fmt(nx[0])+' m : '+nx[1]+'.':''):'Descends le plus loin possible. Chaque record débloque des pistes et des tenues.';$('bPlay').textContent='Descendre '+WD[sv.pi][0].replace('Piste de l’','l’').replace(/^(Mont|Greppon)/,'le $1');show('menu')}
 function map(){if(mode!=='menu')menu();const cur=nextLv();$('map').innerHTML='<div class="top"><h2>Pistes</h2><button id="mBack">Menu</button></div>'+PO.map(i=>{const w=WD[i],ok=sv.bestM>=PI[i];return'<section class="w'+(ok?'':' no')+'" style="background-image:linear-gradient(rgba(10,28,48,.12),rgba(10,28,48,.82) 62%),url('+PH['p'+i][3]+')"><h3>'+w[0]+'</h3><p>'+w[1]+'</p>'+(ok?'<button class="run" data-p="'+i+'">Record libre</button><div>'+LV[i].map((q,k)=>{const n=i*5+k;return'<button data-n="'+n+'" aria-label="Défi '+(k+1)+'">'+(k+1)+'<span class="st">'+stars(sv.lv[n]||0)+'</span></button>'}).join('')+'</div>':'<b class="lk">Se débloque à '+fmt(PI[i])+' m de record. Il te manque '+fmt(PI[i]-sv.bestM)+' m.</b>')+'</section>'}).join('');
  $('mBack').onclick=menu;$('map').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(false,+b.dataset.n));$('map').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sv.pi=+b.dataset.p;save();start(false)});show('map')}
@@ -587,11 +597,34 @@ addEventListener('resize',()=>{turned();clearTimeout(turned.t);turned.t=setTimeo
 function ctlTick(dt){if(rotT>0)rotT-=dt;const on=mode==='play'&&stk()&&touchy&&tu!==5;if($('ctl').hidden===on){$('ctl').hidden=!on;if(!on)stickOff()}if(on){$('spn').classList.toggle('no',!(P.air&&P.spinT<=0));$('jmp').classList.toggle('no',P.air||P.stun>0)}
  if(!touchy||KEY.l||KEY.r||KEY.u||KEY.d){if(S.id===null){const g=1-Math.exp(-dt*14);S.x+=(KEY.r-KEY.l-S.x)*g;S.y+=(KEY.u-KEY.d-S.y)*g}}else if(S.id===null){S.x=S.y=0}}
 const ctlL=()=>{$('bCtl').textContent=stk()?'Joystick':'Un doigt'};$('bCtl').onclick=()=>{sv.ctl=stk()?1:0;sv.tu=0;save();ctlL()};ctlL();
+/* ---------- classement en ligne ---------- */
+const RK={url:'https://eoiqqwbysauzeakusqdt.supabase.co/rest/v1/rpc/',key:'sb_publishable_uyH28t9AnzeYYlOQYeKWHQ_OS6MzPhR'};
+let rkRun=null,rkTok=0,rkTab='all',rkData=null,rkWait=null,rkBack='menu';
+async function rpc(f,b){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(RK.url+f,{method:'POST',headers:{apikey:RK.key,'Content-Type':'application/json'},body:JSON.stringify(b||{}),signal:c.signal}),j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'erreur');return j}finally{clearTimeout(t)}}
+const ord=n=>n===1?'1er':n+'e',rkMe=()=>sv.pl&&sv.pl.id?{p_id:sv.pl.id,p_secret:sv.pl.secret}:null;
+function rkGone(e){if(e.message==='joueur_inconnu'){sv.pl=null;save()}}
+/* un jeton par descente : le serveur mesure le temps, on ne peut pas inventer un score */
+function rkStart(){rkRun=null;rkWait=null;const n=++rkTok;if(lv)return;rkWait=rpc('jeu_start').then(id=>{if(n===rkTok)rkRun=id;return id}).catch(()=>null)}
+async function rkEnd(m,p){const b=$('oRank'),n=rkTok;b.hidden=false;b.disabled=true;b.textContent='Envoi du score…';const id=await rkWait;if(n!==rkTok)return;try{if(!id)throw new Error('hors_ligne');if(m<1){rkRun=null;b.disabled=false;b.textContent='Voir le classement';return}const r=await rpc('jeu_end',{p_run:id,p_m:m,p_piste:p,...(rkMe()||{})});if(n!==rkTok)return;b.disabled=false;if(r.name){rkRun=null;b.textContent=(r.rank?'Tu es '+ord(r.rank)+' au classement':'Voir le classement')}else b.textContent='Entrer au classement avec '+fmt(m)+' m'}catch(e){rkGone(e);if(n!==rkTok)return;rkRun=null;b.disabled=false;b.textContent=e.message==='score_refuse'||e.message==='joueur_inconnu'?'Voir le classement':'Classement hors ligne'}}
+const RKE={nom_invalide:'Entre 2 et 14 lettres ou chiffres.',nom_refuse:'Choisis un autre nom.',nom_pris:'Ce nom est déjà pris.',trop_de_monde:'Trop de monde d’un coup, réessaie dans une minute.'};
+function board(){rkBack=mode==='dead'?'over':'menu';show('board');rkDraw();rkLoad()}
+async function rkLoad(){try{rkData=await rpc('jeu_board',sv.pl?{p_id:sv.pl.id}:{});if(sv.pl&&!rkData.me){sv.pl=null;save()}rkErr=''}catch(e){rkErr=rkData?'Pas de réseau. Voici le dernier classement vu.':'Classement indisponible. Vérifie ta connexion.'}if(!$('board').hidden)rkDraw()}
+let rkErr='',rkEdit=false;
+function rkDraw(){const L=$('rkList'),d=rkData,me=d&&d.me,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};$('rkA').className=rkTab==='all'?'on':'';$('rkD').className=rkTab==='day'?'on':'';$('rkMsg').textContent=rkErr;L.textContent='';
+ const rows=d?d[rkTab]:[];if(!d&&!rkErr)L.append(el('p','em','Chargement…'));else if(d&&!rows.length)L.append(el('p','em',rkTab==='day'?'Personne n’a encore joué aujourd’hui. À toi d’être premier.':'Le classement est vide. À toi d’être premier.'));
+ const row=(i,o,x)=>{const r=el('div','rk'+(o.me?' me':'')+(i<4?' p'+i:'')+(x||''));r.append(el('b','n',i),el('span','nm',o.n),el('span','ps',WD[o.p]?WD[o.p][0].replace('Piste de ',''):''),el('b','m',fmt(o.m)+' m'));L.append(r);return r};
+ rows.forEach((o,i)=>row(i+1,o));if(me){const k=rkTab==='day'?me.dayRank:me.rank;if(k>rows.length)row(k,{n:me.name,m:rkTab==='day'?me.day:me.best,p:rkTab==='day'?me.dayPiste:me.piste,me:1},' far')}
+ const f=!sv.pl||rkEdit;$('rkForm').hidden=!f;$('rkMine').hidden=f;$('rkGo').textContent=rkEdit?'Changer':'Entrer';$('rkTxt').textContent=rkEdit?'Ton nouveau nom':rkRun&&mode==='dead'?'Choisis un nom pour enregistrer tes '+fmt(Math.floor(run.m))+' m.':'Choisis un nom, puis fais une descente pour entrer au classement.';if(sv.pl)$('rkName2').textContent=sv.pl.name}
+$('rkForm').onsubmit=async e=>{e.preventDefault();const n=$('rkIn').value.trim(),b=$('rkGo');if(b.disabled)return;$('rkIn').blur();b.disabled=true;$('rkMsg').textContent='';try{if(rkEdit){const r=await rpc('jeu_rename',{...rkMe(),p_name:n});sv.pl.name=r.name;rkEdit=false}else{const r=await rpc('jeu_join',{p_name:n});sv.pl=r;save();if(rkRun&&mode==='dead'){const q=await rpc('jeu_claim',{p_run:rkRun,...rkMe()});rkRun=null;$('oRank').textContent=q.rank?'Tu es '+ord(q.rank)+' au classement':'Voir le classement'}}save();await rkLoad()}catch(x){rkGone(x);rkErr=RKE[x.message]||'Ça n’a pas marché, réessaie.';rkDraw();rkErr=''}b.disabled=false};
+$('rkA').onclick=()=>{rkTab='all';rkDraw()};$('rkD').onclick=()=>{rkTab='day';rkDraw()};$('rkBack').onclick=()=>{rkEdit=false;rkBack==='over'&&mode==='dead'?show('over'):menu()};$('rkRen').onclick=()=>{rkEdit=true;$('rkIn').value=sv.pl.name;rkDraw()};
+/* deux touches pour confirmer */
+$('rkDel').onclick=async()=>{const b=$('rkDel');if(!b.dataset.s){b.dataset.s=1;b.textContent='Confirmer : effacer mon score';setTimeout(()=>{delete b.dataset.s;b.textContent='Me retirer'},4000);return}try{await rpc('jeu_leave',rkMe());sv.pl=null;save();await rkLoad()}catch(e){rkGone(e);rkErr='Ça n’a pas marché, réessaie.';rkDraw();rkErr=''}delete b.dataset.s;b.textContent='Me retirer'};
+$('bRank').onclick=$('oRank').onclick=board;
 let last=0,acc=0,lp='',lm='';
 function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000||0;let dt=Math.min(.05,raw);last=t;
  if(mode==='play'&&raw<.3){fr++;if(raw>.024)slow++;if(fr>=90){if(slow>50&&DPR>1){if(!noRear&&DPR<1.7)noRear=1;maxD=Math.max(1,DPR-.4);size()}fr=slow=0}}
  ctlTick(dt);if(mode!=='paused'){time+=dt;shake=Math.max(0,shake-dt*2.6);
-  if(mode==='dead'){overT+=dt;const c=cen(P.y);P.y+=Math.min(P.v,230)*dt*.5;P.x+=cen(P.y)-c;P.stun=overT>1.05?clamp(1-(overT-1.05)/.9,.01,1):0;if(overT>1.75&&$('over').hidden&&$('suits').hidden)show('over')}
+  if(mode==='dead'){overT+=dt;const c=cen(P.y);P.y+=Math.min(P.v,230)*dt*.5;P.x+=cen(P.y)-c;P.stun=overT>1.05?clamp(1-(overT-1.05)/.9,.01,1):0;if(overT>1.75&&$('board').hidden&&$('over').hidden&&$('suits').hidden)show('over')}
   else{if(mode==='win'){winT+=dt;if(winT>1.25&&$('over').hidden&&$('suits').hidden)show('over')}if(cineT>0){cineT-=dt;acc=0;if(cineT<CINE-.35&&!cineB){cineB=1;shake=1;tone(62,1.3,.6,'sine',24);tone(190,.16,.3,'square',50);hiss(2.4,.4,240);buzz([60,30,140])}}else if(rotT<=0)acc+=dt*tuSpeed();tuTick(dt);while(acc>=1/120){acc-=1/120;step(1/120);if(mode==='dead')break}}}
  if(wind){const n=AC.currentTime,pl=mode==='play';wind.gain.setTargetAtTime(pl?.05+.1*P.tuck+(P.air?.05:0):.015,n,.12);windF.frequency.setTargetAtTime(500+P.v*1.6,n,.15);rum.gain.setTargetAtTime(mode==='dead'?(overT<1.6?1.25:0):cineT>0?(cineB?.9:0):pl?.08+.95*clamp(1-P.gap/430,0,1):0,n,.15)}
  if(mode==='play'){$('hud').className='ui'+' n';const a=fmt(Math.floor(run.m))+' m',b=(lv?'sur '+fmt(lv[0])+' m, ':sv.bestM&&!daily?'record '+fmt(Math.max(sv.bestM,Math.floor(run.m)))+' m, ':'')+fmt(Math.floor(run.pts))+' pts',av=Math.max(0,Math.round(P.gap/12));$('av').firstChild.textContent='Avalanche à '+av+' m';$('av').lastChild.style.transform='scaleX('+clamp(1-P.gap/520,0.03,1)+')';$('av').className=av<16?'hot':'';if(lv)$('prog').firstChild.style.transform='scaleX('+clamp(run.m/lv[0],0,1)+')';if(a!==lp)$('pts').textContent=lp=a;if(b!==lm)$('met').textContent=lm=b;
